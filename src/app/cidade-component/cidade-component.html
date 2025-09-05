@@ -1,0 +1,52 @@
+<div class="container">
+
+    <div class="display-4 text-center">Cadastro de Cidades</div>
+
+    <form [formGroup]="FormGroupcidade">
+        <div class="mb-3">
+            <label for="inputCity" class="form-label">Cidade</label>
+            <input formControlName="city" type="text" class="form-control" id="inputCity">
+        </div>
+
+        <div class="mb-3">
+            <label for="inputState" class="form-label">Estado</label>
+            <input formControlName="state" type="text" class="form-control" id="inputState">
+        </div>
+
+        <div class="mb-3">
+            <label for="inputCountry" class="form-label">País</label>
+            <input formControlName="country" type="text" class="form-control" id="inputCountry">
+        </div>
+
+        <button type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
+    </form>
+
+    <br>
+    Total de cidades: {{cidades.length}}
+    <br><br>
+
+    <!-- Cards em loop -->
+    <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let c of cidades">
+            <div class="card shadow-lg border-0 h-100 rounded-4">
+                <img src="https://via.placeholder.com/300x150" class="card-img-top rounded-top-4" alt="{{c.city}}">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-primary text-center">{{c.city}}</h5>
+
+                    <p class="card-text text-muted text-center">
+                        <i class="bi bi-geo-alt-fill text-danger"></i> Estado: <strong>{{c.state}}</strong> <br>
+                        <i class="bi bi-globe-americas text-success"></i> País: <strong>{{c.country}}</strong>
+                    </p>
+
+                    <div class="mt-auto text-center">
+                        <a href="#" class="btn btn-outline-primary w-100 rounded-pill">
+                            <i class="bi bi-info-circle"></i> Ver detalhes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
